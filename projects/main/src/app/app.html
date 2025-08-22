@@ -1,0 +1,31 @@
+<div class="container">
+  <header>
+
+    <input #input [value]="title()" (input)="title.set(input.value)" type="text" />
+
+
+    <ul>
+      @for(route of routes; track route.path){ @if(route.path !== '')
+      {
+      <li>
+        <a [routerLink]="route.path">{{ route.title }}</a>
+      </li>
+      }
+      }
+
+      <li style="float: right">
+        <a class="active" href="#about">
+          http://localhost:4200/ <strong> {{ title() }} </strong>
+        </a>
+      </li>
+    </ul>
+  </header>
+
+  <main style="display: grid; grid-template-columns: 3fr 1fr">
+    <div>
+      <router-outlet />
+    </div>
+
+    <app-micro-frontend url="http://localhost:4202/aside" />
+  </main>
+</div>

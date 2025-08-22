@@ -1,0 +1,5 @@
+export const CONFIG = {
+    ORACLE_USER: process.env["ORACLE_USER"],
+    ORACLE_PASSWORD: process.env["ORACLE_PASSWORD"],
+    ORACLE_CONNECTION_STRING: process.env["ORACLE_CONNECTION_STRING"]
+}

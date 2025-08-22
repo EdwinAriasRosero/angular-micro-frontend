@@ -1,0 +1,66 @@
+{
+  "name": "micro-frontends",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "npm run start:all",
+    "start:all": "concurrently \"ng serve core --port 4201\" \"ng serve forms --port 4202\" \"ng serve main --port 4200\" \"ng serve backend --port 4203\"",
+    "build:all": "concurrently \"ng build messaging\" \"ng build core\" \"ng build forms\" \"ng build main\" \"ng build backend\"",
+    "dev": "npm run start:all",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "serve:ssr:backend": "node dist/backend/server/server.mjs"
+  },
+  "prettier": {
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/cdk": "^20.1.5",
+    "@angular/common": "^20.1.6",
+    "@angular/compiler": "^20.1.6",
+    "@angular/core": "^20.1.6",
+    "@angular/forms": "^20.1.6",
+    "@angular/material": "^20.1.5",
+    "@angular/platform-browser": "^20.1.6",
+    "@angular/platform-server": "^20.1.6",
+    "@angular/router": "^20.1.6",
+    "@angular/ssr": "^20.1.5",
+    "@nestjs/common": "^11.1.6",
+    "@nestjs/core": "^11.1.6",
+    "@nestjs/platform-express": "^11.1.6",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "oracledb": "^6.9.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.1.5",
+    "@angular/cli": "^20.1.5",
+    "@angular/compiler-cli": "^20.1.6",
+    "@types/express": "^5.0.1",
+    "@types/jasmine": "~5.1.0",
+    "@types/node": "^20.17.19",
+    "@types/oracledb": "^6.9.1",
+    "concurrently": "^9.2.0",
+    "jasmine-core": "~5.8.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "ng-packagr": "^20.1.0",
+    "typescript": "~5.8.2"
+  }
+}

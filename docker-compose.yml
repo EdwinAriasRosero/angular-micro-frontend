@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  oracle-xe:
+    build: .
+    container_name: oracle-xe
+    ports:
+      - "1521:1521" # SQL*Net
+      - "5500:5500" # Enterprise Manager (if enabled)
+    environment:
+      ORACLE_PWD: oracle
+      ORACLE_CHARACTERSET: AL32UTF8
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+volumes:
+  oracle-data:
+
+#docker-compose up -d --build
+#docker-compose stop
+#docker-compose start
+
